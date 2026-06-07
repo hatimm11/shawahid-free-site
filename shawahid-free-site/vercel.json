@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/generate-pdf.js": { "maxDuration": 60 },
+    "api/generate-full-pdf.js": { "maxDuration": 60 }
+  }
+}

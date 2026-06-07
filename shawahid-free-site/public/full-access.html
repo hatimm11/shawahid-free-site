@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملف إنجاز الأداء الوظيفي — شواهد</title>
+<link rel="icon" href="/og-image.png">
+<script src="/config.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal','Segoe UI',sans-serif;background:#FAF8F3;color:#1f2937;line-height:1.7;padding:20px}
+.wrap{max-width:560px;margin:0 auto}
+.card{background:#fff;border:1px solid #ECE4D6;border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(27,94,63,0.06)}
+.logo{text-align:center;font-weight:800;font-size:30px;color:#1B5E3F;margin-bottom:6px}
+.logo span{color:#1B7A8C}
+h1{font-size:21px;color:#1B5E3F;text-align:center;margin-bottom:4px}
+.sub{text-align:center;color:#6b7280;font-size:14px;margin-bottom:18px}
+.note{background:#EFF4EC;border:1px solid #cfe3d3;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#1B5E3F;margin-bottom:20px}
+.note b{color:#155034}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.req{color:#dc2626}
+input,select{width:100%;padding:13px 14px;border:1.5px solid #E3DCCB;border-radius:10px;font-family:inherit;font-size:16px;background:#FAF8F3}
+input:focus,select:focus{outline:none;border-color:#1B7A8C}
+.hint{font-size:12px;color:#9ca3af;margin-top:4px}
+.genders{display:flex;gap:10px}
+.gbtn{flex:1;text-align:center;padding:12px;border:1.5px solid #E3DCCB;border-radius:10px;cursor:pointer;font-weight:700;background:#FAF8F3;transition:.2s}
+.gbtn.active{background:#EFF4EC;border-color:#1B5E3F;color:#1B5E3F}
+.gbtn.f.active{background:#FBEEF4;border-color:#B5557A;color:#B5557A}
+.file{border:2px dashed #cbb78a;border-radius:12px;padding:16px;text-align:center;cursor:pointer;background:#FEFBF4}
+.file.ok{border-color:#1B5E3F;background:#EFF4EC;color:#155034}
+.btn{width:100%;margin-top:22px;padding:16px;border:none;border-radius:12px;background:linear-gradient(135deg,#1B5E3F,#1B7A8C);color:#fff;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;min-height:52px}
+.btn:active{transform:scale(.99)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="logo">شوا<span>هد</span></div>
+    <h1>ملف إنجاز الأداء الوظيفي</h1>
+    <p class="sub">عبّئ بياناتك لاستلام ملفك جاهزاً بجميع المعايير (١–١١) منسّقاً باسمك.</p>
+
+    <label>الجنس <span class="req">*</span></label>
+    <div class="genders">
+      <div class="gbtn active" id="g-m" onclick="setG('male')">👨‍🏫 معلم</div>
+      <div class="gbtn f" id="g-f" onclick="setG('female')">👩‍🏫 معلمة</div>
+    </div>
+
+    <label>اسم المعلم <span class="req">*</span></label>
+    <input id="teacher" placeholder="مثال: فارس سعد">
+
+    <label>التخصص <span class="req">*</span></label>
+    <input id="subject" placeholder="مثال: الرياضيات">
+
+    <label>اسم المدرسة <span class="req">*</span></label>
+    <input id="school" placeholder="مثال: ثانوية الملك فهد">
+
+    <label>اسم مدير المدرسة <span class="req">*</span></label>
+    <input id="manager" placeholder="مثال: زاهر ناصر">
+
+    <label>اسم وكيل المدرسة <span style="color:#9ca3af;font-weight:400">(اختياري)</span></label>
+    <input id="deputy" placeholder="يُترك فارغاً إن لم يوجد">
+
+    <label>الإدارة العامة للتعليم (المنطقة) <span class="req">*</span></label>
+    <input id="admin" placeholder="مثال: الإدارة العامة للتعليم بالرياض">
+
+    <label>رقم الجوال <span class="req">*</span></label>
+    <input id="phone" type="tel" maxlength="10" placeholder="05xxxxxxxx">
+
+    <label>إثبات الشراء / الباركود <span class="req">*</span></label>
+    <div class="file" id="filebox" onclick="document.getElementById('barcode').click()">
+      📎 اضغط لرفع صورة الباركود أو إيصال الطلب
+    </div>
+    <input id="barcode" type="file" accept="image/*,application/pdf" style="display:none" onchange="onFile()">
+    <div class="hint">صورة من إيصال/باركود طلبك في متجر شواهد على زد.</div>
+
+    <button class="btn" onclick="getFull()">احصل على ملفي ←</button>
+  </div>
+</div>
+
+<script>
+var GENDER='male';
+function setG(g){GENDER=g;
+  document.getElementById('g-m').classList.toggle('active',g==='male');
+  document.getElementById('g-f').classList.toggle('active',g==='female');
+}
+function val(id){return (document.getElementById(id).value||'').trim();}
+function onFile(){
+  var f=document.getElementById('barcode').files[0];
+  var box=document.getElementById('filebox');
+  if(f){box.classList.add('ok');box.innerHTML='✓ '+f.name;}
+}
+function getFull(){
+  var teacher=val('teacher'),subject=val('subject'),school=val('school'),
+      manager=val('manager'),admin=val('admin'),phone=val('phone'),deputy=val('deputy');
+  if(!teacher||!subject||!school||!manager||!admin){alert('الرجاء تعبئة جميع الحقول المطلوبة');return;}
+  if(!phone||!/^0?5\d{8}$/.test(phone.replace(/\s+/g,''))){alert('رقم الجوال يجب أن يبدأ بـ 05 ويتكوّن من 10 أرقام');return;}
+  var bc=document.getElementById('barcode').files[0];
+  if(!bc){alert('الرجاء رفع إثبات الشراء (الباركود)');return;}
+
+  // تسجيل العميل في الإكسل
+  try{
+    var W=window.SHAWAHID_CONFIG&&window.SHAWAHID_CONFIG.LEADS_WEBHOOK;
+    if(W){
+      var lead={name:teacher,phone:phone,region:admin,timestamp:new Date().toISOString(),type:'ملف الأداء الوظيفي',barcode:bc.name};
+      var blob=new Blob([JSON.stringify(lead)],{type:'text/plain;charset=utf-8'});
+      if(navigator.sendBeacon)navigator.sendBeacon(W,blob);
+      else fetch(W,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)}).catch(function(){});
+    }
+  }catch(e){}
+
+  // فتح ملف العميل المنسّق
+  var p={teacher:teacher,subject:subject,school:school,manager:manager,admin:admin,gender:GENDER};
+  if(deputy)p.deputy=deputy;
+  var qs=new URLSearchParams(p).toString();
+  window.location.href='full.html?'+qs;
+}
+// منع تكبير iOS — الحقول 16px أصلاً
+</script>
+</body>
+</html>
